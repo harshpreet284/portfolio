@@ -34,37 +34,19 @@ export default function Education({ isDark }) {
           </h2>
         </motion.div>
 
-        {/* Centered Timeline */}
-        <div className="relative flex flex-col items-center gap-6">
-          {/* Vertical line */}
-          <div
-            className={`absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b ${
-              isDark
-                ? "from-blue-500/60 via-indigo-500/30 to-transparent"
-                : "from-blue-500/40 via-indigo-400/20 to-transparent"
-            }`}
-          />
-
+        {/* Centered Stack */}
+        <div className="flex flex-col items-center gap-6">
           {education.map((item, i) => (
             <motion.div
               key={item.degree}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2 + i * 0.18 }}
-              className="relative w-full"
+              className="w-full"
             >
-              {/* Timeline dot */}
-              <div className="absolute left-1/2 -translate-x-1/2 -translate-y-1 z-10">
-                <motion.div
-                  className="w-4 h-4 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 shadow-lg shadow-blue-500/40 ring-4 ring-offset-2 ring-blue-500/20"
-                  style={{ ringOffsetColor: isDark ? "#1E293B" : "#ffffff" }}
-                  whileHover={{ scale: 1.5 }}
-                />
-              </div>
-
               {/* Card — full width, centered */}
               <motion.div
-                className={`mt-6 mx-auto w-full p-6 rounded-2xl border text-center transition-all duration-300 hover:-translate-y-1 ${
+                className={`mx-auto w-full p-6 rounded-2xl border text-center transition-all duration-300 hover:-translate-y-1 ${
                   isDark
                     ? "bg-slate-900 border-slate-700/50 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5"
                     : "bg-gradient-to-br from-white to-slate-50 border-slate-200 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10"
