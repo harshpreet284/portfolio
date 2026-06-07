@@ -17,32 +17,18 @@ export default function GitHubSection({ isDark }) {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const { profile, repos, loading, error } = useGitHub();
 
+  if (error) return null;
+
   if (loading) {
     return (
       <section
         id="github"
-        className={`py-24 md:py-32 ${isDark ? "bg-[#1B262C]" : "bg-[#BBE1FA]"}`}
+        className={`py-12 ${isDark ? "bg-[#1B262C]" : "bg-[#BBE1FA]"}`}
       >
         <div className="flex items-center justify-center gap-3">
-          <Loader2 className="animate-spin text-[#3282B8]" size={24} />
-          <span className={isDark ? "text-gray-400" : "text-gray-500"}>
+          <Loader2 className="animate-spin text-[#3282B8]" size={20} />
+          <span className={`text-sm ${isDark ? "text-gray-400" : "text-gray-500"}`}>
             Loading GitHub data...
-          </span>
-        </div>
-      </section>
-    );
-  }
-
-  if (error) {
-    return (
-      <section
-        id="github"
-        className={`py-24 md:py-32 ${isDark ? "bg-[#1B262C]" : "bg-[#BBE1FA]"}`}
-      >
-        <div className="flex items-center justify-center gap-3">
-          <AlertCircle className="text-red-400" size={24} />
-          <span className={isDark ? "text-gray-400" : "text-gray-500"}>
-            Unable to load GitHub data. Please check back later.
           </span>
         </div>
       </section>
