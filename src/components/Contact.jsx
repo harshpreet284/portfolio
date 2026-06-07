@@ -134,7 +134,7 @@ export default function Contact({ isDark }) {
                   </div>
                   <div>
                     <p
-                      className={`text-xs font-medium uppercase tracking-wider mb-1 ${
+                      className={`text-xs font-medium uppercase tracking-wider mb-2 ${
                         isDark ? "text-gray-500" : "text-gray-400"
                       }`}
                     >

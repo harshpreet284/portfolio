@@ -129,7 +129,7 @@ export default function About({ isDark }) {
             </p>
 
             {/* Highlight Cards */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-6">
               {highlights.map((item, i) => (
                 <motion.div
                   key={item.title}
@@ -144,10 +144,10 @@ export default function About({ isDark }) {
                 >
                   <item.icon
                     size={24}
-                    className="text-[#3282B8] mb-3 group-hover:scale-110 transition-transform"
+                    className="text-[#3282B8] mb-4 group-hover:scale-110 transition-transform"
                   />
                   <h3
-                    className={`font-semibold text-sm mb-1 ${
+                    className={`font-semibold text-sm mb-2 ${
                       isDark ? "text-white" : "text-gray-900"
                     }`}
                   >

@@ -79,7 +79,7 @@ export default function Education({ isDark }) {
                   }`}
                   whileHover={{ scale: 1.02 }}
                 >
-                  <div className="flex items-center gap-3 mb-3">
+                  <div className="flex items-center gap-3 mb-4">
                     <div
                       className={`p-2 rounded-xl ${
                         isDark ? "bg-[#3282B8]/10" : "bg-[#3282B8]/10"
