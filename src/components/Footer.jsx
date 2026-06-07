@@ -12,8 +12,8 @@ export default function Footer({ isDark }) {
     <footer
       className={`relative pt-16 pb-8 ${
         isDark
-          ? "bg-[#1B262C] border-t border-gray-800"
-          : "bg-[#BBE1FA] border-t border-[#BBE1FA]"
+          ? "bg-[#0F172A] border-t border-slate-800"
+          : "bg-slate-50 border-t border-slate-200"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -27,20 +27,20 @@ export default function Footer({ isDark }) {
                 scrollToTop();
               }}
               className={`text-2xl font-bold ${
-                isDark ? "text-white" : "text-gray-900"
+                isDark ? "text-slate-50" : "text-slate-900"
               }`}
             >
-              <span className="bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent">
                 {"<"}
               </span>
               Harshpreet
-              <span className="bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent">
                 {" />"}
               </span>
             </a>
             <p
               className={`mt-4 text-sm leading-relaxed max-w-sm ${
-                isDark ? "text-gray-400" : "text-gray-500"
+                isDark ? "text-slate-400" : "text-slate-500"
               }`}
             >
               Software Engineer & Frontend Developer passionate about building
@@ -52,7 +52,7 @@ export default function Footer({ isDark }) {
           <div>
             <h4
               className={`text-sm font-semibold uppercase tracking-wider mb-4 ${
-                isDark ? "text-gray-300" : "text-gray-700"
+                isDark ? "text-slate-300" : "text-slate-700"
               }`}
             >
               Quick Links
@@ -68,8 +68,10 @@ export default function Footer({ isDark }) {
                       .querySelector(link.href)
                       ?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className={`text-sm py-1 transition-colors hover:text-[#3282B8] ${
-                    isDark ? "text-gray-400" : "text-gray-500"
+                  className={`text-sm py-1 transition-colors ${
+                    isDark
+                      ? "text-slate-400 hover:text-blue-400"
+                      : "text-slate-500 hover:text-blue-600"
                   }`}
                 >
                   {link.label}
@@ -82,7 +84,7 @@ export default function Footer({ isDark }) {
           <div>
             <h4
               className={`text-sm font-semibold uppercase tracking-wider mb-4 ${
-                isDark ? "text-gray-300" : "text-gray-700"
+                isDark ? "text-slate-300" : "text-slate-700"
               }`}
             >
               Connect
@@ -96,8 +98,8 @@ export default function Footer({ isDark }) {
                   rel="noopener noreferrer"
                   className={`p-3 rounded-xl transition-all duration-300 ${
                     isDark
-                      ? "bg-gray-800 text-gray-400 hover:bg-[#3282B8]/10 hover:text-[#3282B8]"
-                      : "bg-white text-gray-500 hover:bg-[#3282B8]/10 hover:text-[#3282B8] shadow-sm"
+                      ? "bg-slate-800 text-slate-400 hover:bg-blue-500/10 hover:text-blue-400 border border-slate-700"
+                      : "bg-white text-slate-500 hover:bg-blue-500/10 hover:text-blue-600 shadow-sm border border-slate-200"
                   }`}
                   whileHover={{ scale: 1.1, y: -2 }}
                   whileTap={{ scale: 0.9 }}
@@ -113,14 +115,14 @@ export default function Footer({ isDark }) {
         {/* Divider */}
         <div
           className={`h-px mb-8 ${
-            isDark ? "bg-gray-800" : "bg-[#BBE1FA]"
+            isDark ? "bg-slate-800" : "bg-slate-200"
           }`}
         />
 
         {/* Bottom */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
           <p
-            className={`text-sm ${isDark ? "text-gray-500" : "text-gray-400"}`}
+            className={`text-sm ${isDark ? "text-slate-500" : "text-slate-400"}`}
           >
             © {new Date().getFullYear()} Harshpreet Singh. Built with{" "}
             <Heart size={12} className="inline text-red-400 mx-0.5" /> using
@@ -131,8 +133,8 @@ export default function Footer({ isDark }) {
             onClick={scrollToTop}
             className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-medium transition-all duration-300 ${
               isDark
-                ? "bg-gray-800 text-gray-400 hover:bg-gray-700 hover:text-white"
-                : "bg-white text-gray-500 hover:bg-[#3282B8]/10 hover:text-[#3282B8] shadow-sm"
+                ? "bg-slate-800 text-slate-400 hover:bg-slate-700 hover:text-slate-50 border border-slate-700"
+                : "bg-white text-slate-500 hover:bg-blue-500/10 hover:text-blue-600 shadow-sm border border-slate-200"
             }`}
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}

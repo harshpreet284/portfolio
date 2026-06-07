@@ -19,7 +19,7 @@ export default function Projects({ isDark }) {
   return (
     <section
       id="projects"
-      className={`py-24 md:py-32 ${isDark ? "bg-gray-900" : "bg-white"}`}
+      className={`py-24 md:py-32 ${isDark ? "bg-[#1E293B]" : "bg-white"}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
         {/* Section Header */}
@@ -29,16 +29,16 @@ export default function Projects({ isDark }) {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-block px-4 py-2 rounded-full text-sm font-semibold bg-[#3282B8]/10 text-[#3282B8] mb-4">
+          <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4 bg-blue-500/10 ${isDark ? "text-blue-400" : "text-blue-600"}`}>
             My Work
           </span>
           <h2
             className={`text-3xl md:text-5xl font-bold ${
-              isDark ? "text-white" : "text-gray-900"
+              isDark ? "text-slate-50" : "text-slate-900"
             }`}
           >
             Featured{" "}
-            <span className="bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
               Projects
             </span>
           </h2>
@@ -57,10 +57,10 @@ export default function Projects({ isDark }) {
               onClick={() => setActiveFilter(cat)}
               className={`px-6 py-2 rounded-xl text-sm font-semibold capitalize transition-all duration-300 ${
                 activeFilter === cat
-                  ? "bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] text-white shadow-lg shadow-[#3282B8]/25"
+                  ? "bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg shadow-blue-500/25"
                   : isDark
-                  ? "bg-gray-800 text-gray-400 hover:text-white hover:bg-gray-700"
-                  : "bg-[#BBE1FA] text-gray-600 hover:text-gray-900 hover:bg-[#BBE1FA]"
+                  ? "bg-slate-800 text-slate-400 hover:text-slate-50 hover:bg-slate-700"
+                  : "bg-slate-100 text-slate-600 hover:text-slate-900 hover:bg-slate-200"
               }`}
             >
               {cat}
@@ -78,21 +78,21 @@ export default function Projects({ isDark }) {
               transition={{ delay: 0.3 + i * 0.15 }}
               className={`group relative rounded-2xl overflow-hidden border transition-all duration-500 hover:-translate-y-3 ${
                 isDark
-                  ? "bg-gray-800/50 border-gray-700/50 hover:border-[#3282B8]/40 hover:shadow-2xl hover:shadow-[#3282B8]/10"
-                  : "bg-white border-[#BBE1FA] hover:border-[#3282B8]/50 hover:shadow-2xl hover:shadow-[#3282B8]/15"
+                  ? "bg-slate-900 border-slate-700/50 hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/10"
+                  : "bg-white border-slate-200 hover:border-blue-500/40 hover:shadow-2xl hover:shadow-blue-500/10"
               }`}
             >
-              {/* Project Image Placeholder */}
+              {/* Project thumbnail */}
               <div
                 className={`relative h-48 overflow-hidden ${
                   isDark
-                    ? "bg-gradient-to-br from-gray-800 to-gray-700"
-                    : "bg-gradient-to-br from-[#BBE1FA] to-[#BBE1FA]"
+                    ? "bg-gradient-to-br from-slate-800 to-slate-900"
+                    : "bg-gradient-to-br from-slate-100 to-blue-50"
                 }`}
               >
                 <div className="absolute inset-0 flex items-center justify-center">
                   <motion.div
-                    className="text-[#3282B8]"
+                    className={isDark ? "text-blue-400" : "text-blue-500"}
                     whileHover={{ scale: 1.1, rotate: 5 }}
                   >
                     <project.icon size={64} strokeWidth={1.5} />
@@ -100,14 +100,14 @@ export default function Projects({ isDark }) {
                 </div>
 
                 {/* Hover overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/0 to-black/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/0 to-slate-900/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
 
                 {/* Tech tags on hover */}
                 <div className="absolute bottom-3 left-3 right-3 flex flex-wrap gap-2 translate-y-4 opacity-0 group-hover:translate-y-0 group-hover:opacity-100 transition-all duration-500">
                   {project.tech.map((t) => (
                     <span
                       key={t}
-                      className="px-3 py-1 text-xs font-medium bg-white/20 backdrop-blur-md text-white rounded-md"
+                      className="px-3 py-1 text-xs font-medium bg-white/15 backdrop-blur-md text-white rounded-md border border-white/20"
                     >
                       {t}
                     </span>
@@ -118,18 +118,20 @@ export default function Projects({ isDark }) {
               {/* Content */}
               <div className="p-6">
                 <h3
-                  className={`text-xl font-bold mb-2 group-hover:text-[#3282B8] transition-colors ${
-                    isDark ? "text-white" : "text-gray-900"
+                  className={`text-xl font-bold mb-2 transition-colors ${
+                    isDark
+                      ? "text-slate-50 group-hover:text-blue-400"
+                      : "text-slate-900 group-hover:text-blue-600"
                   }`}
                 >
                   {project.title}
                 </h3>
-                <p className="text-[#3282B8] text-sm font-medium mb-3">
+                <p className={`text-sm font-medium mb-3 ${isDark ? "text-blue-400" : "text-blue-600"}`}>
                   {project.subtitle}
                 </p>
                 <p
                   className={`text-sm mb-4 leading-relaxed ${
-                    isDark ? "text-gray-400" : "text-gray-600"
+                    isDark ? "text-slate-400" : "text-slate-600"
                   }`}
                 >
                   {project.description}
@@ -141,12 +143,12 @@ export default function Projects({ isDark }) {
                     <li
                       key={feat}
                       className={`flex items-start gap-2 text-sm ${
-                        isDark ? "text-gray-400" : "text-gray-500"
+                        isDark ? "text-slate-400" : "text-slate-500"
                       }`}
                     >
                       <ChevronRight
                         size={14}
-                        className="text-[#3282B8] mt-0.5 flex-shrink-0"
+                        className={`mt-0.5 flex-shrink-0 ${isDark ? "text-blue-400" : "text-blue-500"}`}
                       />
                       {feat}
                     </li>
@@ -161,8 +163,8 @@ export default function Projects({ isDark }) {
                     rel="noopener noreferrer"
                     className={`flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-all duration-300 ${
                       isDark
-                        ? "bg-gray-700 text-gray-200 hover:bg-[#3282B8]/15 hover:text-[#3282B8]"
-                        : "bg-[#BBE1FA] text-gray-700 hover:bg-[#3282B8]/15 hover:text-[#2b7a7e]"
+                        ? "bg-slate-800 text-slate-300 hover:bg-blue-500/15 hover:text-blue-400 border border-slate-700"
+                        : "bg-slate-100 text-slate-700 hover:bg-blue-500/10 hover:text-blue-600 border border-slate-200"
                     }`}
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
@@ -174,7 +176,7 @@ export default function Projects({ isDark }) {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] text-white shadow-md shadow-[#3282B8]/20 hover:shadow-lg hover:shadow-[#3282B8]/30 transition-all duration-300"
+                    className="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-md shadow-blue-500/20 hover:shadow-lg hover:shadow-blue-500/30 transition-all duration-300"
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
                   >

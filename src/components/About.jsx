@@ -1,5 +1,4 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { Code2, GraduationCap, Lightbulb, Target } from "lucide-react";
 import { stats } from "../data/portfolio";
@@ -69,7 +68,7 @@ export default function About({ isDark }) {
   return (
     <section
       id="about"
-      className={`py-24 md:py-32 ${isDark ? "bg-gray-900" : "bg-white"}`}
+      className={`py-24 md:py-32 ${isDark ? "bg-[#1E293B]" : "bg-white"}`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
         {/* Section Header */}
@@ -79,16 +78,16 @@ export default function About({ isDark }) {
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
         >
-          <span className="inline-block px-4 py-2 rounded-full text-sm font-semibold bg-[#3282B8]/10 text-[#3282B8] mb-4">
+          <span className={`inline-block px-4 py-2 rounded-full text-sm font-semibold mb-4 bg-blue-500/10 ${isDark ? "text-blue-400" : "text-blue-600"}`}>
             About Me
           </span>
           <h2
             className={`text-3xl md:text-5xl font-bold ${
-              isDark ? "text-white" : "text-gray-900"
+              isDark ? "text-slate-50" : "text-slate-900"
             }`}
           >
             Get to Know{" "}
-            <span className="bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
               Me
             </span>
           </h2>
@@ -103,21 +102,23 @@ export default function About({ isDark }) {
           >
             <p
               className={`text-lg leading-relaxed mb-6 ${
-                isDark ? "text-gray-300" : "text-gray-600"
+                isDark ? "text-slate-300" : "text-slate-600"
               }`}
             >
               I'm a{" "}
-              <span className="font-semibold text-[#3282B8]">
+              <span className={`font-semibold ${isDark ? "text-blue-400" : "text-blue-600"}`}>
                 B.Tech Computer Science
               </span>{" "}
               student (2023–2027) with a CGPA of{" "}
-              <span className="font-semibold text-[#3282B8]">8.09</span>,
-              passionate about building modern web applications and exploring
+              <span className={`font-semibold ${isDark ? "text-blue-400" : "text-blue-600"}`}>
+                8.09
+              </span>
+              , passionate about building modern web applications and exploring
               the frontiers of technology.
             </p>
             <p
               className={`text-lg leading-relaxed mb-8 ${
-                isDark ? "text-gray-300" : "text-gray-600"
+                isDark ? "text-slate-300" : "text-slate-600"
               }`}
             >
               I specialize in{" "}
@@ -138,24 +139,26 @@ export default function About({ isDark }) {
                   transition={{ delay: 0.3 + i * 0.1 }}
                   className={`p-4 rounded-xl border transition-all duration-300 group hover:-translate-y-1 ${
                     isDark
-                      ? "bg-gray-800/50 border-gray-700/50 hover:border-[#3282B8]/30 hover:shadow-lg hover:shadow-[#3282B8]/5"
-                      : "bg-[#BBE1FA]/50 border-[#BBE1FA] hover:border-[#3282B8]/50 hover:shadow-lg hover:shadow-[#3282B8]/10"
+                      ? "bg-slate-900 border-slate-700/50 hover:border-blue-500/40 hover:shadow-lg hover:shadow-blue-500/5"
+                      : "bg-slate-50 border-slate-200 hover:border-blue-500/50 hover:shadow-lg hover:shadow-blue-500/10"
                   }`}
                 >
                   <item.icon
                     size={24}
-                    className="text-[#3282B8] mb-4 group-hover:scale-110 transition-transform"
+                    className={`mb-4 group-hover:scale-110 transition-transform ${
+                      isDark ? "text-blue-400" : "text-blue-600"
+                    }`}
                   />
                   <h3
                     className={`font-semibold text-sm mb-2 ${
-                      isDark ? "text-white" : "text-gray-900"
+                      isDark ? "text-slate-50" : "text-slate-900"
                     }`}
                   >
                     {item.title}
                   </h3>
                   <p
                     className={`text-xs ${
-                      isDark ? "text-gray-400" : "text-gray-500"
+                      isDark ? "text-slate-400" : "text-slate-500"
                     }`}
                   >
                     {item.description}
@@ -180,19 +183,19 @@ export default function About({ isDark }) {
                   transition={{ delay: 0.5 + i * 0.1 }}
                   className={`relative overflow-hidden p-6 rounded-2xl text-center group hover:-translate-y-1 transition-all duration-300 ${
                     isDark
-                      ? "bg-gray-800/80 border border-gray-700/50 hover:border-[#3282B8]/30 hover:shadow-xl hover:shadow-[#3282B8]/5"
-                      : "bg-gradient-to-br from-white to-[#BBE1FA] border border-[#BBE1FA] hover:shadow-xl hover:shadow-[#3282B8]/15"
+                      ? "bg-slate-900 border border-slate-700/50 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10"
+                      : "bg-gradient-to-br from-white to-slate-50 border border-slate-200 hover:shadow-xl hover:shadow-blue-500/10"
                   }`}
                 >
                   <div
-                    className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 ${
+                    className={`absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br ${
                       isDark
-                        ? "bg-gradient-to-br from-[#3282B8]/5 to-transparent"
-                        : "bg-gradient-to-br from-[#3282B8]/10 to-transparent"
+                        ? "from-blue-500/5 to-indigo-500/5"
+                        : "from-blue-500/5 to-indigo-500/5"
                     }`}
                   />
                   <div className="relative z-10">
-                    <div className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] bg-clip-text text-transparent mb-2">
+                    <div className="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent mb-2">
                       <AnimatedCounter
                         value={stat.value}
                         suffix={stat.label === "CGPA" ? "" : "+"}
@@ -201,7 +204,7 @@ export default function About({ isDark }) {
                     </div>
                     <p
                       className={`text-sm font-medium ${
-                        isDark ? "text-gray-400" : "text-gray-500"
+                        isDark ? "text-slate-400" : "text-slate-500"
                       }`}
                     >
                       {stat.label}

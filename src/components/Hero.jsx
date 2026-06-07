@@ -66,39 +66,39 @@ export default function Hero({ isDark }) {
     <section
       id="home"
       className={`relative min-h-screen flex items-center justify-center overflow-hidden ${
-        isDark ? "bg-[#1B262C]" : "bg-[#BBE1FA]"
+        isDark ? "bg-[#0F172A]" : "bg-slate-50"
       }`}
     >
-      {/* Animated background elements */}
+      {/* Animated background blobs */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           className={`absolute -top-40 -right-40 w-96 h-96 rounded-full blur-3xl ${
-            isDark ? "bg-[#0F4C75]/20" : "bg-[#BBE1FA]/30"
+            isDark ? "bg-blue-500/20" : "bg-blue-400/15"
           }`}
           animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
           transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
         />
         <motion.div
           className={`absolute -bottom-40 -left-40 w-80 h-80 rounded-full blur-3xl ${
-            isDark ? "bg-[#0F4C75]/20" : "bg-[#3282B8]/20"
+            isDark ? "bg-indigo-500/20" : "bg-indigo-400/15"
           }`}
           animate={{ scale: [1.2, 1, 1.2], rotate: [0, -90, 0] }}
           transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
         />
         <motion.div
           className={`absolute top-1/3 left-1/4 w-64 h-64 rounded-full blur-3xl ${
-            isDark ? "bg-[#0F4C75]/10" : "bg-[#BBE1FA]/40"
+            isDark ? "bg-cyan-500/10" : "bg-cyan-400/10"
           }`}
           animate={{ y: [0, -30, 0], x: [0, 20, 0] }}
           transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
         />
       </div>
 
-      {/* Grid pattern overlay */}
+      {/* Dot grid overlay */}
       <div
-        className={`absolute inset-0 opacity-[0.03] ${isDark ? "opacity-[0.05]" : ""}`}
+        className="absolute inset-0"
         style={{
-          backgroundImage: `radial-gradient(circle, ${isDark ? "#3282B8" : "#3282B8"} 1px, transparent 1px)`,
+          backgroundImage: `radial-gradient(circle, ${isDark ? "rgba(59,130,246,0.08)" : "rgba(99,102,241,0.06)"} 1px, transparent 1px)`,
           backgroundSize: "40px 40px",
         }}
       />
@@ -113,9 +113,7 @@ export default function Hero({ isDark }) {
         <motion.div className="mb-8" variants={itemVariants}>
           <div className="relative inline-block">
             <motion.div
-              className={`w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 mx-auto ${
-                isDark ? "border-[#3282B8]/40" : "border-[#3282B8]/50"
-              }`}
+              className="w-36 h-36 md:w-44 md:h-44 rounded-full overflow-hidden border-4 mx-auto border-blue-500/40 shadow-xl shadow-blue-500/20"
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
@@ -126,7 +124,9 @@ export default function Hero({ isDark }) {
               />
             </motion.div>
             <motion.div
-              className="absolute -bottom-1 -right-1 w-8 h-8 bg-green-400 rounded-full border-4 border-white dark:border-gray-950"
+              className={`absolute -bottom-1 -right-1 w-8 h-8 bg-emerald-500 rounded-full border-4 ${
+                isDark ? "border-[#0F172A]" : "border-slate-50"
+              }`}
               animate={{ scale: [1, 1.2, 1] }}
               transition={{ duration: 2, repeat: Infinity }}
             />
@@ -136,7 +136,7 @@ export default function Hero({ isDark }) {
         {/* Greeting */}
         <motion.p
           className={`text-lg md:text-xl font-medium mb-4 ${
-            isDark ? "text-gray-400" : "text-gray-500"
+            isDark ? "text-slate-400" : "text-slate-500"
           }`}
           variants={itemVariants}
         >
@@ -146,12 +146,12 @@ export default function Hero({ isDark }) {
         {/* Name */}
         <motion.h1
           className={`text-4xl sm:text-5xl md:text-7xl font-extrabold mb-4 tracking-tight ${
-            isDark ? "text-white" : "text-gray-900"
+            isDark ? "text-slate-50" : "text-slate-900"
           }`}
           variants={itemVariants}
         >
           Harshpreet{" "}
-          <span className="bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
             Singh
           </span>
         </motion.h1>
@@ -161,11 +161,11 @@ export default function Hero({ isDark }) {
           className="text-xl sm:text-2xl md:text-3xl font-semibold mb-6 h-12 flex items-center justify-center"
           variants={itemVariants}
         >
-          <span className="bg-gradient-to-r from-[#3282B8] to-[#2b7a7e] bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
             {displayText}
           </span>
           <motion.span
-            className="inline-block w-0.5 h-8 bg-[#3282B8] ml-1"
+            className="inline-block w-0.5 h-8 bg-blue-500 ml-1"
             animate={{ opacity: [1, 0, 1] }}
             transition={{ duration: 0.8, repeat: Infinity }}
           />
@@ -174,7 +174,7 @@ export default function Hero({ isDark }) {
         {/* Tagline */}
         <motion.p
           className={`text-base sm:text-lg md:text-xl max-w-2xl mx-auto mb-10 leading-relaxed ${
-            isDark ? "text-gray-400" : "text-gray-600"
+            isDark ? "text-slate-400" : "text-slate-600"
           }`}
           variants={itemVariants}
         >
@@ -191,11 +191,9 @@ export default function Hero({ isDark }) {
             href="#projects"
             onClick={(e) => {
               e.preventDefault();
-              document
-                .getElementById("projects")
-                ?.scrollIntoView({ behavior: "smooth" });
+              document.getElementById("projects")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className="group relative inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] text-white font-semibold rounded-xl shadow-lg shadow-[#3282B8]/25 hover:shadow-xl hover:shadow-[#3282B8]/40 transition-all duration-300"
+            className="group inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-500/25 hover:shadow-xl hover:shadow-blue-500/40 transition-all duration-300"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
           >
@@ -205,10 +203,10 @@ export default function Hero({ isDark }) {
 
           <motion.a
             href="#"
-            className={`group relative inline-flex items-center gap-2 px-8 py-4 font-semibold rounded-xl border-2 transition-all duration-300 ${
+            className={`inline-flex items-center gap-2 px-8 py-4 font-semibold rounded-xl border-2 transition-all duration-300 ${
               isDark
-                ? "border-[#3282B8]/30 text-[#3282B8] hover:bg-[#3282B8]/10"
-                : "border-[#3282B8] text-[#3282B8] hover:bg-[#3282B8]/5"
+                ? "border-blue-500/40 text-blue-400 hover:bg-blue-500/10 hover:border-blue-500/60"
+                : "border-blue-600 text-blue-600 hover:bg-blue-500/5"
             }`}
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
@@ -221,14 +219,12 @@ export default function Hero({ isDark }) {
             href="#contact"
             onClick={(e) => {
               e.preventDefault();
-              document
-                .getElementById("contact")
-                ?.scrollIntoView({ behavior: "smooth" });
+              document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
             }}
-            className={`group relative inline-flex items-center gap-2 px-8 py-4 font-semibold rounded-xl transition-all duration-300 ${
+            className={`inline-flex items-center gap-2 px-8 py-4 font-semibold rounded-xl transition-all duration-300 ${
               isDark
-                ? "bg-gray-800 text-gray-300 hover:bg-gray-700"
-                : "bg-white/70 text-gray-700 hover:bg-white shadow-md"
+                ? "bg-slate-800 text-slate-300 hover:bg-slate-700 border border-slate-700"
+                : "bg-white text-slate-700 hover:bg-slate-50 shadow-md border border-slate-200"
             }`}
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.95 }}
@@ -239,7 +235,7 @@ export default function Hero({ isDark }) {
         </motion.div>
       </motion.div>
 
-      {/* Scroll down indicator */}
+      {/* Scroll indicator */}
       <motion.div
         className="absolute bottom-8 left-1/2 -translate-x-1/2"
         animate={{ y: [0, 10, 0] }}
@@ -249,12 +245,10 @@ export default function Hero({ isDark }) {
           href="#about"
           onClick={(e) => {
             e.preventDefault();
-            document
-              .getElementById("about")
-              ?.scrollIntoView({ behavior: "smooth" });
+            document.getElementById("about")?.scrollIntoView({ behavior: "smooth" });
           }}
           className={`flex flex-col items-center gap-2 ${
-            isDark ? "text-gray-500" : "text-gray-400"
+            isDark ? "text-slate-500" : "text-slate-400"
           }`}
         >
           <span className="text-xs font-medium tracking-widest uppercase">

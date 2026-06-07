@@ -45,8 +45,8 @@ export default function Navbar({ isDark, toggleDark }) {
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
           ? isDark
-            ? "bg-gray-900/80 shadow-lg shadow-cyan-500/5 backdrop-blur-xl"
-            : "bg-white/70 shadow-lg shadow-cyan-200/30 backdrop-blur-xl"
+            ? "bg-[#0F172A]/90 shadow-lg shadow-slate-900/50 backdrop-blur-xl border-b border-slate-800/50"
+            : "bg-white/90 shadow-lg shadow-slate-200/50 backdrop-blur-xl border-b border-slate-200/50"
           : "bg-transparent"
       }`}
     >
@@ -60,15 +60,15 @@ export default function Navbar({ isDark, toggleDark }) {
               handleNavClick("#home");
             }}
             className={`text-xl md:text-2xl font-bold tracking-tight ${
-              isDark ? "text-white" : "text-gray-900"
+              isDark ? "text-slate-50" : "text-slate-900"
             }`}
             whileHover={{ scale: 1.05 }}
           >
-            <span className="bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent">
               {"<"}
             </span>
             Harshpreet
-            <span className="bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-blue-500 to-indigo-500 bg-clip-text text-transparent">
               {" />"}
             </span>
           </motion.a>
@@ -85,10 +85,10 @@ export default function Navbar({ isDark, toggleDark }) {
                 }}
                 className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-colors ${
                   activeSection === link.href.substring(1)
-                    ? "text-[#3282B8]"
+                    ? "text-blue-500"
                     : isDark
-                    ? "text-gray-300 hover:text-white"
-                    : "text-gray-600 hover:text-gray-900"
+                    ? "text-slate-400 hover:text-slate-50"
+                    : "text-slate-600 hover:text-slate-900"
                 }`}
                 whileHover={{ y: -2 }}
                 transition={{ type: "spring", stiffness: 300 }}
@@ -97,20 +97,19 @@ export default function Navbar({ isDark, toggleDark }) {
                 {activeSection === link.href.substring(1) && (
                   <motion.div
                     layoutId="activeNav"
-                    className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] rounded-full"
+                    className="absolute bottom-0 left-2 right-2 h-0.5 bg-gradient-to-r from-blue-500 to-indigo-500 rounded-full"
                     transition={{ type: "spring", stiffness: 300, damping: 30 }}
                   />
                 )}
               </motion.a>
             ))}
 
-            {/* Dark mode toggle */}
             <motion.button
               onClick={toggleDark}
               className={`ml-4 p-2 rounded-xl transition-colors ${
                 isDark
-                  ? "bg-gray-800 text-yellow-400 hover:bg-gray-700"
-                  : "bg-[#BBE1FA] text-gray-700 hover:bg-[#BBE1FA]"
+                  ? "bg-slate-800 text-amber-400 hover:bg-slate-700"
+                  : "bg-slate-100 text-slate-700 hover:bg-slate-200"
               }`}
               whileHover={{ scale: 1.1, rotate: 15 }}
               whileTap={{ scale: 0.9 }}
@@ -126,8 +125,8 @@ export default function Navbar({ isDark, toggleDark }) {
               onClick={toggleDark}
               className={`p-2 rounded-xl ${
                 isDark
-                  ? "bg-gray-800 text-yellow-400"
-                  : "bg-[#BBE1FA] text-gray-700"
+                  ? "bg-slate-800 text-amber-400"
+                  : "bg-slate-100 text-slate-700"
               }`}
               whileTap={{ scale: 0.9 }}
               aria-label="Toggle dark mode"
@@ -138,8 +137,8 @@ export default function Navbar({ isDark, toggleDark }) {
               onClick={() => setIsOpen(!isOpen)}
               className={`p-2 rounded-xl ${
                 isDark
-                  ? "text-white hover:bg-gray-800"
-                  : "text-gray-700 hover:bg-[#BBE1FA]"
+                  ? "text-slate-50 hover:bg-slate-800"
+                  : "text-slate-700 hover:bg-slate-100"
               }`}
               whileTap={{ scale: 0.9 }}
               aria-label="Toggle menu"
@@ -158,8 +157,10 @@ export default function Navbar({ isDark, toggleDark }) {
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3 }}
-            className={`md:hidden overflow-hidden ${
-              isDark ? "bg-gray-900/95 backdrop-blur-xl" : "bg-white/95 backdrop-blur-xl"
+            className={`md:hidden overflow-hidden border-t ${
+              isDark
+                ? "bg-[#0F172A]/98 backdrop-blur-xl border-slate-800"
+                : "bg-white/98 backdrop-blur-xl border-slate-200"
             }`}
           >
             <div className="px-4 py-4 space-y-2">
@@ -176,10 +177,10 @@ export default function Navbar({ isDark, toggleDark }) {
                   }}
                   className={`block px-4 py-3 rounded-xl text-base font-medium transition-colors ${
                     activeSection === link.href.substring(1)
-                      ? "bg-gradient-to-r from-[#3282B8]/10 to-[#BBE1FA]/10 text-[#3282B8]"
+                      ? "bg-blue-500/10 text-blue-400"
                       : isDark
-                      ? "text-gray-300 hover:text-white hover:bg-gray-800"
-                      : "text-gray-600 hover:text-gray-900 hover:bg-gray-50"
+                      ? "text-slate-400 hover:text-slate-50 hover:bg-slate-800"
+                      : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
                   }`}
                 >
                   {link.label}

@@ -2,7 +2,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 
-export default function BackToTop({ isDark }) {
+export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -26,11 +26,7 @@ export default function BackToTop({ isDark }) {
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.5, y: 20 }}
           onClick={scrollToTop}
-          className={`fixed bottom-6 right-6 z-50 p-3 rounded-xl shadow-lg transition-colors ${
-            isDark
-              ? "bg-[#3282B8] text-white shadow-[#3282B8]/25 hover:bg-[#0F4C75]"
-              : "bg-gradient-to-r from-[#3282B8] to-[#BBE1FA] text-white shadow-[#3282B8]/30 hover:shadow-xl hover:shadow-[#3282B8]/40"
-          }`}
+          className="fixed bottom-6 right-6 z-50 p-3 rounded-xl bg-gradient-to-r from-blue-500 to-indigo-500 text-white shadow-lg shadow-blue-500/30 hover:shadow-xl hover:shadow-blue-500/40 transition-shadow"
           whileHover={{ scale: 1.1, y: -3 }}
           whileTap={{ scale: 0.9 }}
           aria-label="Back to top"

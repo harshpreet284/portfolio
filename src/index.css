@@ -1,9 +1,16 @@
-@import "tailwindcss";
-
-/* ===== Google Fonts ===== */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap");
 
-/* ===== Base Styles ===== */
+@import "tailwindcss";
+
+:root {
+  --color-primary: #3B82F6;
+  --color-secondary: #6366F1;
+  --color-accent: #06B6D4;
+  --color-bg-dark: #0F172A;
+  --color-surface-dark: #1E293B;
+  --color-text: #F8FAFC;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -22,35 +29,32 @@ body {
   overflow-x: hidden;
 }
 
-/* ===== Custom Scrollbar ===== */
 ::-webkit-scrollbar {
-  width: 8px;
+  width: 6px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: #f1f5f9;
 }
 
 .dark ::-webkit-scrollbar-track {
-  background: #1a1a2e;
+  background: #1E293B;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #3282B8;
+  background: #3B82F6;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #0F4C75;
+  background: #6366F1;
 }
 
-/* ===== Selection ===== */
 ::selection {
-  background: #3282B8;
+  background: #3B82F6;
   color: white;
 }
 
-/* ===== Line clamp utility ===== */
 .line-clamp-2 {
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -58,9 +62,8 @@ body {
   overflow: hidden;
 }
 
-/* ===== Smooth focus styles ===== */
 *:focus-visible {
-  outline: 2px solid #3282B8;
+  outline: 2px solid #3B82F6;
   outline-offset: 2px;
   border-radius: 4px;
 }

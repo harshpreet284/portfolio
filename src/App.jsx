@@ -18,7 +18,7 @@ export default function App() {
   return (
     <div
       className={`min-h-screen transition-colors duration-300 ${
-        isDark ? "bg-[#1B262C]" : "bg-[#BBE1FA]"
+        isDark ? "bg-[#0F172A]" : "bg-slate-50"
       }`}
     >
       <ScrollProgress isDark={isDark} />

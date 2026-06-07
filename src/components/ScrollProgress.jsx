@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 
-export default function ScrollProgress({ isDark }) {
+export default function ScrollProgress() {
   const [progress, setProgress] = useState(0);
 
   useEffect(() => {
@@ -16,9 +16,9 @@ export default function ScrollProgress({ isDark }) {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[60] h-1">
+    <div className="fixed top-0 left-0 right-0 z-[60] h-0.5">
       <div
-        className="h-full bg-gradient-to-r from-[#3282B8] via-[#BBE1FA] to-[#3282B8] transition-all duration-150 ease-out"
+        className="h-full bg-gradient-to-r from-blue-500 via-indigo-500 to-cyan-500 transition-all duration-150 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>
