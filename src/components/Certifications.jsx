@@ -50,9 +50,9 @@ export default function Certifications({ isDark }) {
               {/* Glow */}
               <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-500 bg-gradient-to-br from-blue-500/5 via-transparent to-indigo-500/5" />
 
-              <div className="relative z-10">
+              <div className="relative z-10 flex flex-col items-center">
                 <div
-                  className={`inline-flex items-center justify-center w-16 h-16 rounded-2xl mb-4 transition-all duration-300 group-hover:scale-110 ${
+                  className={`flex items-center justify-center w-16 h-16 rounded-2xl mb-4 transition-all duration-300 group-hover:scale-110 ${
                     isDark
                       ? "bg-blue-500/10 text-blue-400"
                       : "bg-gradient-to-br from-blue-500/15 to-indigo-500/15 text-blue-600"
@@ -62,7 +62,7 @@ export default function Certifications({ isDark }) {
                 </div>
 
                 <h3
-                  className={`text-lg font-bold mb-2 ${
+                  className={`text-lg font-bold mb-2 text-center ${
                     isDark ? "text-slate-50" : "text-slate-900"
                   }`}
                 >
