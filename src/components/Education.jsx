@@ -34,8 +34,8 @@ export default function Education({ isDark }) {
           </h2>
         </motion.div>
 
-        {/* Centered Stack */}
-        <div className="flex flex-col items-center gap-6">
+        {/* Side-by-side grid */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {education.map((item, i) => (
             <motion.div
               key={item.degree}
