@@ -11,7 +11,7 @@ export default function Education({ isDark }) {
       id="education"
       className={`py-24 md:py-32 ${isDark ? "bg-[#1E293B]" : "bg-white"}`}
     >
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center" ref={ref}>
         {/* Section Header */}
         <motion.div
           className="text-center mb-16"
