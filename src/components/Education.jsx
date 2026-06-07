@@ -11,7 +11,7 @@ export default function Education({ isDark }) {
       id="education"
       className={`py-24 md:py-32 ${isDark ? "bg-[#1E293B]" : "bg-white"}`}
     >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8" ref={ref}>
         {/* Section Header */}
         <motion.div
           className="text-center mb-16"
@@ -34,11 +34,11 @@ export default function Education({ isDark }) {
           </h2>
         </motion.div>
 
-        {/* Timeline */}
-        <div className="relative">
-          {/* Timeline line */}
+        {/* Centered Timeline */}
+        <div className="relative flex flex-col items-center gap-6">
+          {/* Vertical line */}
           <div
-            className={`absolute left-6 md:left-1/2 top-0 bottom-0 w-0.5 md:-translate-x-0.5 bg-gradient-to-b ${
+            className={`absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-0.5 bg-gradient-to-b ${
               isDark
                 ? "from-blue-500/60 via-indigo-500/30 to-transparent"
                 : "from-blue-500/40 via-indigo-400/20 to-transparent"
@@ -50,67 +50,61 @@ export default function Education({ isDark }) {
               key={item.degree}
               initial={{ opacity: 0, y: 40 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ delay: 0.2 + i * 0.2 }}
-              className={`relative flex items-center mb-12 last:mb-0 ${
-                i % 2 === 0 ? "md:flex-row" : "md:flex-row-reverse"
-              }`}
+              transition={{ delay: 0.2 + i * 0.18 }}
+              className="relative w-full"
             >
               {/* Timeline dot */}
-              <div className="absolute left-6 md:left-1/2 -translate-x-1/2 z-10">
+              <div className="absolute left-1/2 -translate-x-1/2 -translate-y-1 z-10">
                 <motion.div
-                  className="w-4 h-4 rounded-full bg-gradient-to-r from-blue-500 to-indigo-500 shadow-lg shadow-blue-500/40"
+                  className="w-4 h-4 rounded-full bg-gradient-to-br from-blue-500 to-indigo-500 shadow-lg shadow-blue-500/40 ring-4 ring-offset-2 ring-blue-500/20"
+                  style={{ ringOffsetColor: isDark ? "#1E293B" : "#ffffff" }}
                   whileHover={{ scale: 1.5 }}
                 />
               </div>
 
-              {/* Content card */}
-              <div
-                className={`ml-14 md:ml-0 md:w-[calc(50%-2rem)] ${
-                  i % 2 === 0 ? "md:pr-8" : "md:pl-8"
+              {/* Card — full width, centered */}
+              <motion.div
+                className={`mt-6 mx-auto w-full p-6 rounded-2xl border text-center transition-all duration-300 hover:-translate-y-1 ${
+                  isDark
+                    ? "bg-slate-900 border-slate-700/50 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5"
+                    : "bg-gradient-to-br from-white to-slate-50 border-slate-200 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10"
                 }`}
+                whileHover={{ scale: 1.01 }}
               >
-                <motion.div
-                  className={`p-6 rounded-2xl border transition-all duration-300 hover:-translate-y-1 ${
-                    isDark
-                      ? "bg-slate-900 border-slate-700/50 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/5"
-                      : "bg-gradient-to-br from-white to-slate-50 border-slate-200 hover:border-blue-500/40 hover:shadow-xl hover:shadow-blue-500/10"
-                  }`}
-                  whileHover={{ scale: 1.02 }}
-                >
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="p-2 rounded-xl bg-blue-500/10">
-                      <item.icon size={20} className={isDark ? "text-blue-400" : "text-blue-600"} />
-                    </div>
-                    <span
-                      className={`text-sm font-medium px-3 py-1 rounded-full ${
-                        isDark
-                          ? "bg-slate-800 text-slate-300"
-                          : "bg-slate-100 text-slate-600"
-                      }`}
-                    >
-                      {item.year}
-                    </span>
+                {/* Icon + Year row */}
+                <div className="flex items-center justify-center gap-3 mb-4">
+                  <div className="p-2 rounded-xl bg-blue-500/10">
+                    <item.icon size={20} className={isDark ? "text-blue-400" : "text-blue-600"} />
                   </div>
-
-                  <h3
-                    className={`text-xl font-bold mb-2 ${
-                      isDark ? "text-slate-50" : "text-slate-900"
+                  <span
+                    className={`text-sm font-medium px-3 py-1 rounded-full ${
+                      isDark
+                        ? "bg-slate-800 text-slate-300"
+                        : "bg-slate-100 text-slate-600"
                     }`}
                   >
-                    {item.degree}
-                  </h3>
-                  <p
-                    className={`text-sm mb-3 ${
-                      isDark ? "text-slate-400" : "text-slate-500"
-                    }`}
-                  >
-                    {item.institution}
-                  </p>
-                  <span className={`inline-block px-3 py-1 rounded-lg text-sm font-semibold bg-gradient-to-r from-blue-500/10 to-indigo-500/10 ${isDark ? "text-blue-400" : "text-blue-600"}`}>
-                    {item.score}
+                    {item.year}
                   </span>
-                </motion.div>
-              </div>
+                </div>
+
+                <h3
+                  className={`text-xl font-bold mb-2 ${
+                    isDark ? "text-slate-50" : "text-slate-900"
+                  }`}
+                >
+                  {item.degree}
+                </h3>
+                <p
+                  className={`text-sm mb-4 ${
+                    isDark ? "text-slate-400" : "text-slate-500"
+                  }`}
+                >
+                  {item.institution}
+                </p>
+                <span className={`inline-block px-4 py-1.5 rounded-lg text-sm font-semibold bg-gradient-to-r from-blue-500/10 to-indigo-500/10 ${isDark ? "text-blue-400" : "text-blue-600"}`}>
+                  {item.score}
+                </span>
+              </motion.div>
             </motion.div>
           ))}
         </div>
