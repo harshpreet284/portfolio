@@ -90,14 +90,22 @@ export default function Projects({ isDark }) {
                     : "bg-gradient-to-br from-slate-100 to-blue-50"
                 }`}
               >
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <motion.div
-                    className={isDark ? "text-blue-400" : "text-blue-500"}
-                    whileHover={{ scale: 1.1, rotate: 5 }}
-                  >
-                    <project.icon size={64} strokeWidth={1.5} />
-                  </motion.div>
-                </div>
+                {project.image ? (
+                  <img
+                    src={project.image}
+                    alt={`${project.title} screenshot`}
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
+                ) : (
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <motion.div
+                      className={isDark ? "text-blue-400" : "text-blue-500"}
+                      whileHover={{ scale: 1.1, rotate: 5 }}
+                    >
+                      <project.icon size={64} strokeWidth={1.5} />
+                    </motion.div>
+                  </div>
+                )}
 
                 {/* Hover overlay */}
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/80 via-slate-900/0 to-slate-900/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />

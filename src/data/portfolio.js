@@ -13,6 +13,9 @@ import {
   Bookmark,
 } from "lucide-react";
 import { Github, Linkedin } from "../components/Icons";
+import githubFinderImg from "../assets/githubfinder.png";
+import pasteAppImg from "../assets/pasteapp.png";
+import studySyncImg from "../assets/studysync.png";
 
 export const navLinks = [
   { label: "Home", href: "#home" },
@@ -62,6 +65,7 @@ export const projects = [
     tech: ["React", "Tailwind CSS", "GitHub API"],
     github: "https://github.com/harshpreet284",
     icon: Search,
+    image: githubFinderImg,
     features: [
       "Search GitHub users using GitHub API",
       "View profiles and repositories",
@@ -77,6 +81,7 @@ export const projects = [
     tech: ["React", "React Router", "LocalStorage"],
     github: "https://github.com/harshpreet284",
     icon: BookOpen,
+    image: pasteAppImg,
     features: [
       "Create, edit, delete, and search pastes",
       "Local storage persistence",
@@ -92,6 +97,7 @@ export const projects = [
     tech: ["React", "Tailwind CSS", "React Router"],
     github: "https://github.com/harshpreet284",
     icon: Bookmark,
+    image: studySyncImg,
     features: [
       "Browse and search courses",
       "Bookmark favorite courses",
